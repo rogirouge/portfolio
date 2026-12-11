@@ -299,6 +299,11 @@ button { font: inherit; color: inherit; }
 .post .used { margin-top: 14px; color: var(--soft); font-size: 16px; }
 .used b { color: var(--ink); }
 
+/* lien vers un rapport en PDF */
+.doc { display: inline-block; margin-top: 12px; color: var(--acc); font-size: 16px; font-weight: 700; text-decoration: none; }
+.doc span { display: inline-block; transition: transform .25s; }
+.doc:hover span { transform: translateX(5px); }
+
 /* galerie des schémas : une bande qu'on fait défiler, chaque vignette s'ouvre en grand */
 .gallery { margin-top: 18px; }
 .g-track {

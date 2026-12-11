@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
   <!-- ?v= : le cache garde les fichiers une heure, on change le numéro quand ils changent -->
-  <link rel="stylesheet" href="css/style.css?v=4">
-  <script src="js/theme.js?v=4"></script>
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script src="js/theme.js?v=5"></script>
 </head>
 <body>
 
@@ -164,15 +164,14 @@
       <section id="projets">
         <p class="label">Ce que j'ai construit</p>
         <h2>Projets</h2>
-        <p class="sub">Trois projets d'équipe à l'USTH, en 2026.</p>
+        <p class="sub">Réalisés à l'USTH, en 2026.</p>
 
         <article class="post">
           <p class="label">Projet d'équipe · USTH · octobre – décembre 2026</p>
           <h3>PM2.5 Forecast&nbsp;: prévoir la pollution de l'air à Hanoï</h3>
           <p>Un site web, une application Android et une API REST qui affichent le taux de particules fines (PM2.5)
             à Hanoï et dans six capitales d'Asie du Sud-Est, avec une prévision à 24, 48 et 72&nbsp;heures.
-            Carte interactive, page par ville avec historique et conseils de santé&nbsp;; si le modèle de l'équipe
-            data science est en retard, la prévision de CAMS (Copernicus) prend le relais.</p>
+            Carte interactive, page par ville avec historique et conseils de santé.</p>
           <p>L'architecture tient en trois parties&nbsp;: les clients (site Angular, application Android), deux services
             en Go (l'API et l'authentification par jetons JWT) et une base PostgreSQL. Les échanges passent par HTTPS,
             les services se connectent à la base en TLS, et GitHub Actions met en ligne par SSH. Voici les schémas
@@ -203,12 +202,12 @@
               <figure class="g-item">
                 <a class="g-open" href="img/projets/pm25/base.png"><img src="img/projets/pm25/base-mini.png" width="720" height="423" loading="lazy"
                    alt="Schéma entité-association de la base PostgreSQL : villes, mesures horaires, météo, prévisions, versions du modèle, comptes et jetons"></a>
-                <figcaption><b>Base de données</b> Villes, mesures horaires de qualité de l'air et de météo, prévisions du modèle et de CAMS, comptes et jetons.</figcaption>
+                <figcaption><b>Base de données</b> Villes, mesures horaires de qualité de l'air et de météo, prévisions, comptes et jetons.</figcaption>
               </figure>
               <figure class="g-item">
                 <a class="g-open" href="img/projets/pm25/prevision.png"><img src="img/projets/pm25/prevision-mini.png" width="720" height="579" loading="lazy"
-                   alt="Diagramme de séquence d'une demande de prévision, avec repli sur CAMS"></a>
-                <figcaption><b>Demande de prévision</b> L'API renvoie la prévision du modèle si elle a moins de deux heures, sinon celle de CAMS.</figcaption>
+                   alt="Diagramme de séquence d'une demande de prévision : de l'application à l'API, puis à la base de données"></a>
+                <figcaption><b>Demande de prévision</b> Le trajet d'une requête, de l'application à l'API, puis à la base de données.</figcaption>
               </figure>
             </div>
             <div class="g-bar" hidden>
@@ -222,7 +221,7 @@
 
         <article class="post">
           <p class="label">Projet d'équipe · USTH · octobre 2026</p>
-          <h3>USTH Lemmy&nbsp;: un client Android pour Lemmy</h3>
+          <h3>Lemmy&nbsp;: un client Android</h3>
           <p>Un client Android pour Lemmy, l'alternative libre à Reddit&nbsp;: posts populaires, recherche, communautés
             avec le tri des posts (hot, new, top), discussions et profils.</p>
           <p>Les données viennent de l'API REST publique de lemmy.world, en JSON&nbsp;; l'écran garde son état quand
@@ -231,12 +230,14 @@
         </article>
 
         <article class="post">
-          <p class="label">Projet d'équipe · USTH · septembre – octobre 2026</p>
-          <h3>Prévoir les annulations d'hôtel</h3>
-          <p>La veille de l'arrivée, peut-on savoir si une réservation sera annulée&nbsp;? Sur 119&nbsp;390 réservations
-            réelles de deux hôtels portugais (2015 – 2017)&nbsp;: audit et nettoyage des données, puis comparaison
-            de huit modèles.</p>
-          <p class="used"><b>Avec</b> Python, pandas, scikit-learn, XGBoost, matplotlib</p>
+          <p class="label">TP individuel · data mining · USTH · novembre 2026</p>
+          <h3>Analyse en composantes principales de deux jeux de données</h3>
+          <p>Deux jeux de données réels&nbsp;: les résultats scolaires d'élèves de deux lycées portugais (UCI) et la qualité
+            de 1&nbsp;338 cafés notés par le CQI. Exploration, nettoyage et préparation des données, statistiques
+            descriptives et corrélations, puis ACP&nbsp;: nombre de composantes à garder, variance expliquée, projection
+            en deux dimensions et comparaison avec les données d'origine.</p>
+          <p class="used"><b>Avec</b> Python, pandas, scikit-learn, matplotlib, seaborn</p>
+          <a class="doc" href="docs/PCA_report_Igor_Belyaev.pdf">Lire le rapport (PDF, 22 pages, en anglais) <span aria-hidden="true">→</span></a>
         </article>
       </section>
 
@@ -282,7 +283,7 @@
         <dl class="skills">
           <div><dt>Réseaux (CCNA en préparation)</dt><dd>TCP/IP, adressage IP, commutateurs et routeurs</dd></div>
           <div><dt>Systèmes et outils</dt><dd>Linux, Docker, nginx, Git, GitHub Actions</dd></div>
-          <div><dt>Langages</dt><dd>Java (Android), Python, JavaScript, TypeScript, SQL (PostgreSQL)</dd></div>
+          <div><dt>Langages</dt><dd>Java, Python, JavaScript, TypeScript, SQL (PostgreSQL)</dd></div>
         </dl>
       </section>
 
@@ -325,6 +326,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=4"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>
