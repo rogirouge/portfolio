@@ -96,20 +96,15 @@
     bar.classList.toggle('on-red', red);
   }
 
-  // ---------- Parcours : la photo suit la ville lue ----------
+  // ---------- Parcours : la ville lue s'allume ----------
 
   var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
-  var views = Array.prototype.slice.call(document.querySelectorAll('.viewer-frame > *'));
-  var liquid = document.getElementById('liquid-map');
   var activeStep = -1;
-  var wobbleStart = 0;
 
   function setStep(i) {
     if (i === activeStep) return;
     activeStep = i;
     steps.forEach(function (s, k) { s.classList.toggle('on', k === i); });
-    views.forEach(function (v, k) { v.classList.toggle('on', k === i); });
-    if (!reduce) { wobbleStart = performance.now(); kick(); }
   }
 
   function updateSteps(y) {
@@ -120,64 +115,6 @@
     }
     setStep(best);
   }
-
-  // la photo « coule » pendant le changement, comme une image liquide
-  function wobble(now) {
-    var t = (now - wobbleStart) / 700;
-    var s = t >= 0 && t < 1 ? Math.sin(t * Math.PI) * 70 : 0;
-    liquid.setAttribute('scale', s.toFixed(1));
-    return t < 1;
-  }
-
-  // ---------- Photos : carrousel en éventail ----------
-
-  var cf = document.querySelector('.cf');
-  var items = Array.prototype.slice.call(cf.querySelectorAll('.cf-item'));
-  var countEl = document.querySelector('.cf-count');
-  var current = 0;
-  var n = items.length;
-
-  function go(k) {
-    current = ((k % n) + n) % n;
-    items.forEach(function (item, j) {
-      var d = ((j - current) % n + n) % n;
-      if (d > n / 2) d -= n;
-      var ad = Math.abs(d);
-      item.style.transform = 'translateX(' + (d * 62) + '%) translateZ(' + (-ad * 180) + 'px) rotateY(' + clamp(-d * 34, -50, 50) + 'deg)';
-      item.style.opacity = ad > 3 ? '0' : ad === 3 ? '0.6' : '1';
-      item.style.zIndex = String(100 - ad);
-      item.style.pointerEvents = ad > 3 ? 'none' : 'auto';
-      item.classList.toggle('on', d === 0);
-      // la photo du centre est en couleurs, les autres restent en rouge et noir
-      item.querySelector('.photo').classList.toggle('color', d === 0);
-      item.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
-    });
-    countEl.innerHTML = '<b>' + String(current + 1).padStart(2, '0') + '</b> / ' + String(n).padStart(2, '0');
-  }
-
-  // après un glissement à la souris, le navigateur envoie aussi un clic : on l'ignore
-  var swiped = false;
-  items.forEach(function (item, k) {
-    item.addEventListener('click', function () {
-      if (swiped) { swiped = false; return; }
-      go(k);
-    });
-  });
-  document.querySelector('.cf-prev').addEventListener('click', function () { go(current - 1); });
-  document.querySelector('.cf-next').addEventListener('click', function () { go(current + 1); });
-  cf.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
-  });
-  var startX = null;
-  cf.addEventListener('pointerdown', function (e) { startX = e.clientX; swiped = false; });
-  window.addEventListener('pointerup', function (e) {
-    if (startX === null) return;
-    var dx = e.clientX - startX;
-    swiped = Math.abs(dx) > 40;
-    if (swiped) go(current + (dx < 0 ? 1 : -1));
-    startX = null;
-  });
 
   // ---------- Lignes ajustées à la largeur : l'adresse, les titres verticaux ----------
 
@@ -245,9 +182,8 @@
     if (y < geo.heroBottom) drawBand(y);
     updateBar(y);
     updateSteps(y);
-    var wobbling = wobble(now);
     var settled = Math.abs(mouse.nx - soft.nx) < 0.0005 && Math.abs(mouse.ny - soft.ny) < 0.0005;
-    if (now < until || !settled || wobbling) requestAnimationFrame(frame);
+    if (now < until || !settled) requestAnimationFrame(frame);
     else running = false;
   }
 
@@ -272,6 +208,5 @@
   if (document.fonts) document.fonts.ready.then(layout);
   window.addEventListener('load', layout);
 
-  go(0);
   layout();
 })();

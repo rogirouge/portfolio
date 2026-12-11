@@ -3,7 +3,7 @@
 [Версия на русском](README.ru.md)
 
 Site personnel d'un étudiant en troisième année d'informatique (Université de Lille × USTH, Hanoï) :
-projets, parcours, compétences et photos.
+projets, parcours et compétences.
 
 Le site sert aussi de terrain d'entraînement : il est écrit à la main (HTML, CSS et JavaScript, sans framework
 ni étape de build), empaqueté dans une image Docker et publié automatiquement à chaque `git push`.
@@ -71,5 +71,5 @@ docker compose up -d
 
 ## Crédits
 
-Photos : Igor Belyaev, Hanoï, octobre 2026. Le diagramme de composants et le graphique des modèles viennent
-des projets d'équipe à l'USTH présentés sur la page.
+Le diagramme de composants et le graphique des modèles viennent des projets d'équipe à l'USTH présentés
+sur la page.

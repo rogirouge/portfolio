@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Igor Belyaev</title>
-  <meta name="description" content="Igor Belyaev, étudiant en troisième année d'informatique (Université de Lille et USTH, Hanoï) : projets, parcours, compétences et photos.">
+  <meta name="description" content="Igor Belyaev, étudiant en troisième année d'informatique (Université de Lille et USTH, Hanoï) : projets, parcours et compétences.">
   <link rel="canonical" href="https://rogirouge.github.io/portfolio/">
   <link rel="icon" href="img/favicon.png" sizes="32x32">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Igor Belyaev">
-  <meta property="og:description" content="Étudiant en informatique (Université de Lille × USTH, Hanoï) : projets, parcours et photos.">
+  <meta property="og:description" content="Étudiant en informatique (Université de Lille × USTH, Hanoï) : projets, parcours et compétences.">
   <meta property="og:url" content="https://rogirouge.github.io/portfolio/">
   <meta property="og:image" content="https://rogirouge.github.io/portfolio/img/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -38,7 +38,6 @@
       <li><a href="#apropos">À propos</a></li>
       <li><a href="#parcours">Parcours</a></li>
       <li><a href="#projets">Projets</a></li>
-      <li><a href="#photos">Photos</a></li>
       <li><a href="#competences">Compétences</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -48,14 +47,6 @@
       <a href="https://github.com/rogirouge">GitHub</a>
     </p>
   </nav>
-
-  <!-- filtre « liquide » : la photo du parcours se déforme en passant d'une ville à l'autre -->
-  <svg class="defs" aria-hidden="true">
-    <filter id="liquid">
-      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.03" numOctaves="2" seed="6" result="noise"/>
-      <feDisplacementMap id="liquid-map" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-  </svg>
 
   <main id="top">
 
@@ -88,7 +79,6 @@
           <dl class="facts">
             <div><dt>Actuellement</dt><dd>Licence 3 Informatique, USTH, Hanoï</dd></div>
             <div><dt>Langues</dt><dd>Russe, français, anglais</dd></div>
-            <div><dt>En dehors</dt><dd>La photo, quelques images plus bas</dd></div>
           </dl>
         </div>
       </div>
@@ -103,38 +93,26 @@
             <p class="step-city">Berck</p>
             <p class="step-what">Baccalauréat général</p>
             <p class="step-where">Lycée Jan Lavezzari</p>
-            <span class="photo step-photo"><img src="img/parcours/berck.jpg" alt="Cabines de plage à Berck" loading="lazy" width="900" height="1125"></span>
           </li>
           <li class="step">
             <p class="step-years">2023 — 2024</p>
             <p class="step-city">Amiens</p>
             <p class="step-what">Classe préparatoire MP2I</p>
             <p class="step-where">Lycée Louis Thuillier</p>
-            <span class="photo step-photo"><img src="img/parcours/amiens.jpg" alt="Barques dans les hortillonnages d'Amiens" loading="lazy" width="900" height="1125"></span>
           </li>
           <li class="step">
             <p class="step-years">2024 — 2026</p>
             <p class="step-city">Lille</p>
             <p class="step-what">Licence 1 Informatique – Mathématiques, puis Licence 2 Informatique</p>
             <p class="step-where">Université de Lille</p>
-            <span class="photo step-photo"><img src="img/parcours/lille.jpg" alt="Façade de la Vieille Bourse de Lille" loading="lazy" width="900" height="1125"></span>
           </li>
           <li class="step">
             <p class="step-years">2026 — 2027 · en ce moment</p>
             <p class="step-city">Hanoï</p>
             <p class="step-what">Licence 3 Informatique, double diplôme</p>
             <p class="step-where">Université de Lille × USTH</p>
-            <span class="photo step-photo"><img src="img/parcours/hanoi.jpg" alt="Arbres éclairés au bord d'un lac à Hanoï, la nuit" loading="lazy" width="900" height="1125"></span>
           </li>
         </ol>
-        <div class="viewer" aria-hidden="true">
-          <div class="viewer-frame">
-            <span class="photo"><img src="img/parcours/berck.jpg" alt="" width="900" height="1125"></span>
-            <span class="photo"><img src="img/parcours/amiens.jpg" alt="" loading="lazy" width="900" height="1125"></span>
-            <span class="photo"><img src="img/parcours/lille.jpg" alt="" loading="lazy" width="900" height="1125"></span>
-            <span class="photo"><img src="img/parcours/hanoi.jpg" alt="" loading="lazy" width="900" height="1125"></span>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -207,7 +185,7 @@
           </header>
           <div class="text">
             <p>Écrit à la main en HTML, CSS et JavaScript, sans framework. Sur la couverture, une bande rouge traverse
-              le nom et remonte quand on fait défiler&nbsp;; les photos sont en noir et blanc, sauf celle du centre du carrousel.</p>
+              le nom et remonte quand on fait défiler.</p>
             <p>Publié sur GitHub Pages à chaque push, avec GitHub Actions.</p>
             <p class="label stack">HTML · CSS · JavaScript · GitHub Actions</p>
             <p class="version">Version affichée&nbsp;: <a href="https://github.com/rogirouge/portfolio/commits/main" data-version>copie locale</a></p>
@@ -215,54 +193,6 @@
           </div>
         </article>
 
-      </div>
-    </section>
-
-    <section id="photos" class="section dark">
-      <h2 class="side">Photos</h2>
-      <div class="content">
-        <p class="intro">Hors de l'écran, je fais de la photo. Ces images ont été prises à Hanoï, en octobre 2026.</p>
-        <div class="cf" tabindex="0" aria-roledescription="carrousel" aria-label="Photos">
-          <figure class="cf-item">
-            <span class="photo"><img src="img/photos/01.jpg" alt="Deux-roues phares allumés sur une route au bord du lac, la nuit" loading="lazy"></span>
-            <figcaption><b>Deux-roues, le soir</b><span>Hanoï · octobre 2026</span></figcaption>
-          </figure>
-          <figure class="cf-item">
-            <span class="photo"><img src="img/photos/02.jpg" alt="Ruelle étroite avec des drapeaux rouges et un portail turquoise" loading="lazy"></span>
-            <figcaption><b>Ruelle pavoisée</b><span>Hanoï · octobre 2026</span></figcaption>
-          </figure>
-          <figure class="cf-item">
-            <span class="photo"><img src="img/photos/03.jpg" alt="Grues et chantier illuminés de l'autre côté du lac, la nuit" loading="lazy"></span>
-            <figcaption><b>Grues sur l'autre rive</b><span>Hanoï · octobre 2026</span></figcaption>
-          </figure>
-          <figure class="cf-item">
-            <span class="photo"><img src="img/photos/04.jpg" alt="Drapeau du Vietnam devant une porte, entre les feuilles" loading="lazy"></span>
-            <figcaption><b>Drapeau à la porte</b><span>Hanoï · octobre 2026</span></figcaption>
-          </figure>
-          <figure class="cf-item">
-            <span class="photo"><img src="img/photos/05.jpg" alt="Garde-corps blanc au bord du lac, reflets dorés d'un immeuble éclairé" loading="lazy"></span>
-            <figcaption><b>Reflets sur le lac</b><span>Hanoï · octobre 2026</span></figcaption>
-          </figure>
-          <figure class="cf-item">
-            <span class="photo"><img src="img/photos/06.jpg" alt="Promenade le long du lac sous les palmiers, la nuit" loading="lazy"></span>
-            <figcaption><b>La promenade, la nuit</b><span>Hanoï · octobre 2026</span></figcaption>
-          </figure>
-          <figure class="cf-item">
-            <span class="photo"><img src="img/photos/07.jpg" alt="Entrée de maison couverte de plantes et de lampes en osier" loading="lazy"></span>
-            <figcaption><b>Façade végétale</b><span>Hanoï · octobre 2026</span></figcaption>
-          </figure>
-          <figure class="cf-item">
-            <span class="photo"><img src="img/photos/08.jpg" alt="Tasse grise sur une nappe à carreaux rouges et blancs" loading="lazy"></span>
-            <figcaption><b>Nature morte</b><span>Hanoï · octobre 2026</span></figcaption>
-          </figure>
-        </div>
-        <div class="cf-bar">
-          <p class="cf-count label" aria-live="polite"><b>01</b> / 08</p>
-          <div class="cf-nav">
-            <button type="button" class="cf-prev" aria-label="Photo précédente">←</button>
-            <button type="button" class="cf-next" aria-label="Photo suivante">→</button>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -309,9 +239,6 @@
 
   <footer class="footer">
     <p>© 2026 Igor Belyaev. Écrit à la main en HTML, CSS et JavaScript.</p>
-    <p class="credits">Photos de l'auteur, sauf Berck, Amiens et Lille (Wikimedia Commons)&nbsp;:
-      JackyM59, Stefan Oemisch (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>, recadrées),
-      GFreihalter (<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr">CC BY-SA 3.0</a>).</p>
   </footer>
 
   <script src="js/main.js"></script>
