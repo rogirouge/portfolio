@@ -11,14 +11,25 @@
   <link rel="icon" href="img/favicon.png" sizes="32x32">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,700..900&family=Archivo:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
-  <main class="not-found">
-    <h1 class="name">404</h1>
-    <p class="lead">Cette page n'existe pas, ou plus.</p>
-    <p><a class="link" href="./">Retour à l'accueil</a></p>
+  <main class="sky lost">
+    <div class="wrap">
+      <div class="top"><a class="logo" href="./">Igor<span>.</span>Belyaev</a></div>
+      <div class="intro">
+        <p class="hello">Erreur 404</p>
+        <h1>Cette page s'est perdue en route.</h1>
+        <p class="lead">Elle n'existe pas, ou plus. Le reste du site, lui, est toujours là.</p>
+        <div class="actions"><a class="push" href="./"><span>Retour à l'accueil</span></a></div>
+      </div>
+      <!-- l'avion en papier a fait une boucle et ne sait plus où aller -->
+      <svg class="loop" viewBox="0 0 520 170" aria-hidden="true">
+        <path class="trail" d="M10 140 C 90 140, 150 120, 200 90 C 260 50, 300 30, 290 70 C 280 110, 220 100, 240 60 C 260 20, 360 30, 420 60"/>
+        <g class="plane" transform="translate(432 66) rotate(26)"><path class="wing" d="M-14 -9 L18 0 L-14 9 L-8 0 Z"/><path class="fold" d="M-8 0 L18 0"/></g>
+      </svg>
+    </div>
   </main>
 </body>
 </html>

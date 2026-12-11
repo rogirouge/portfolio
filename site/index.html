@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Igor Belyaev</title>
   <meta name="description" content="Igor Belyaev, étudiant en troisième année d'informatique (Université de Lille et USTH, Hanoï) : projets, parcours et compétences.">
+  <meta name="theme-color" content="#dcecff">
   <link rel="canonical" href="https://rogirouge.github.io/portfolio/">
   <link rel="icon" href="img/favicon.png" sizes="32x32">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -20,227 +21,200 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,700..900&family=Archivo:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/boot.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- ?v= : le cache garde les fichiers une heure, on change le numéro à chaque refonte -->
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 
-  <a class="skip" href="#apropos">Aller au contenu</a>
+  <a class="skip" href="#contenu">Aller au contenu</a>
 
-  <header class="bar">
-    <a href="#top">Igor Belyaev</a>
-    <button type="button" class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <header class="sky">
+    <div class="wrap">
+      <div class="top">
+        <a class="logo" href="./">Igor<span>.</span>Belyaev</a>
+        <nav aria-label="Sections">
+          <a href="#projets">Projets</a>
+          <a href="#parcours">Parcours</a>
+          <a href="#competences">Compétences</a>
+          <a href="#contact">Contact</a>
+          <a href="cv/CV_Igor_Belyaev.pdf">CV</a>
+        </nav>
+      </div>
+
+      <div class="intro">
+        <p class="hello">Bonjour&nbsp;!</p>
+        <h1>Je m'appelle Igor et j'étudie l'informatique entre Lille et Hanoï.</h1>
+        <p class="lead">Je suis en troisième année de licence, en double diplôme entre l'Université de Lille et l'USTH.
+          Je programme surtout en Java et j'aime construire des applications à plusieurs&nbsp;: une plateforme
+          qui prévoit la pollution de l'air, un client Android, un modèle de données. Voici ce que j'ai fait.</p>
+        <div class="actions">
+          <a class="push" href="#projets"><span>Voir mes projets</span></a>
+          <a class="ulink" href="cv/CV_Igor_Belyaev.pdf">Mon CV en PDF</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Le parcours dessiné : Berck, Amiens, Lille, Hanoï. Un avion en papier suit le trajet à l'ouverture.
+         Décoratif : les mêmes informations sont dans la section Parcours. -->
+    <div class="route wrap" aria-hidden="true">
+      <svg viewBox="0 0 1140 500">
+        <g class="drift"><g class="cloud"><circle cx="800" cy="52" r="22"/><circle cx="828" cy="42" r="30"/><circle cx="862" cy="52" r="22"/><rect x="784" y="50" width="96" height="24" rx="12"/></g></g>
+        <g class="drift slow"><g class="cloud"><circle cx="700" cy="166" r="16"/><circle cx="722" cy="158" r="22"/><circle cx="746" cy="168" r="16"/><rect x="688" y="166" width="72" height="18" rx="9"/></g></g>
+        <g class="cloud faint"><circle cx="1010" cy="300" r="18"/><circle cx="1035" cy="290" r="26"/><circle cx="1064" cy="302" r="18"/><rect x="996" y="300" width="84" height="20" rx="10"/></g>
+
+        <path class="trail" d="M80 400 C 200 330, 300 400, 390 365 S 560 262, 680 250 S 900 120, 1050 95"/>
+
+        <g class="city"><circle class="pin" cx="80" cy="400" r="9"/>
+          <g class="tag"><rect x="21" y="434" width="118" height="50" rx="12"/><text class="name" x="80" y="456">Berck</text><text class="years" x="80" y="474">2020 – 2023</text></g></g>
+        <g class="city"><circle class="pin" cx="390" cy="365" r="9"/>
+          <g class="tag"><rect x="331" y="399" width="118" height="50" rx="12"/><text class="name" x="390" y="421">Amiens</text><text class="years" x="390" y="439">2023 – 2024</text></g></g>
+        <g class="city"><circle class="pin" cx="680" cy="250" r="9"/>
+          <g class="tag"><rect x="621" y="284" width="118" height="50" rx="12"/><text class="name" x="680" y="306">Lille</text><text class="years" x="680" y="324">2024 – 2026</text></g></g>
+        <g class="city now"><circle class="pin" cx="1050" cy="95" r="12"/>
+          <g class="tag"><rect x="991" y="129" width="118" height="50" rx="12"/><text class="name" x="1050" y="151">Hanoï</text><text class="years" x="1050" y="169">depuis 2026</text></g></g>
+
+        <g class="plane"><path class="wing" d="M-14 -9 L18 0 L-14 9 L-8 0 Z"/><path class="fold" d="M-8 0 L18 0"/></g>
+      </svg>
+    </div>
   </header>
 
-  <nav id="menu" class="menu" aria-label="Sections">
-    <ul>
-      <li><a href="#apropos">À propos</a></li>
-      <li><a href="#parcours">Parcours</a></li>
-      <li><a href="#projets">Projets</a></li>
-      <li><a href="#competences">Compétences</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <p class="menu-foot">
-      <a href="mailto:igor.belyaev1899@gmail.com">igor.belyaev1899@gmail.com</a>
-      <a href="cv/CV_Igor_Belyaev.pdf">CV (PDF)</a>
-      <a href="https://github.com/rogirouge">GitHub</a>
-    </p>
-  </nav>
+  <main id="contenu" class="layout wrap">
+    <div class="col">
 
-  <main id="top">
+      <section id="projets">
+        <p class="label">Ce que j'ai construit</p>
+        <h2>Projets</h2>
+        <p class="sub">Trois projets d'équipe à l'USTH en 2026, et ce site.</p>
 
-    <!-- Couverture : une affiche. Une bande rouge traverse le nom ; là où elle passe, les lettres deviennent noires.
-         En faisant défiler, la bande remonte et sort de l'écran. -->
-    <section class="hero">
-      <div class="hero-stage">
-        <div class="poster">
-          <h1 class="name"><span>Igor</span><span>Belyaev</span></h1>
-          <p class="hero-sub">Étudiant en informatique</p>
-          <p class="hero-meta">L3 · Université de Lille × USTH<br>Hanoï, 2026 – 2027</p>
-        </div>
-        <div class="band" aria-hidden="true"></div>
-        <div class="poster poster-k" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <section id="apropos" class="section dark">
-      <h2 class="side">À propos</h2>
-      <div class="content">
-        <p class="lead">J'étudie l'informatique entre Lille et Hanoï, et j'aime construire des projets à plusieurs,
-          de l'idée jusqu'à l'application qui fonctionne.</p>
-        <div class="cols">
-          <div class="text">
-            <p>Je suis en troisième année de licence d'informatique, dans le cadre d'un double diplôme entre
-              l'Université de Lille et l'USTH, à Hanoï.</p>
-            <p>Je programme surtout en Java. En équipe, j'ai travaillé sur une application Android, une plateforme
-              de prévision de la pollution de l'air et un modèle qui prévoit les annulations de réservations d'hôtel.</p>
-          </div>
-          <dl class="facts">
-            <div><dt>Actuellement</dt><dd>Licence 3 Informatique, USTH, Hanoï</dd></div>
-            <div><dt>Langues</dt><dd>Russe, français, anglais</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <section id="parcours" class="section dark">
-      <h2 class="side">Parcours</h2>
-      <div class="content journey">
-        <ol class="steps">
-          <li class="step">
-            <p class="step-years">2020 — 2023</p>
-            <p class="step-city">Berck</p>
-            <p class="step-what">Baccalauréat général</p>
-            <p class="step-where">Lycée Jan Lavezzari</p>
-          </li>
-          <li class="step">
-            <p class="step-years">2023 — 2024</p>
-            <p class="step-city">Amiens</p>
-            <p class="step-what">Classe préparatoire MP2I</p>
-            <p class="step-where">Lycée Louis Thuillier</p>
-          </li>
-          <li class="step">
-            <p class="step-years">2024 — 2026</p>
-            <p class="step-city">Lille</p>
-            <p class="step-what">Licence 1 Informatique – Mathématiques, puis Licence 2 Informatique</p>
-            <p class="step-where">Université de Lille</p>
-          </li>
-          <li class="step">
-            <p class="step-years">2026 — 2027 · en ce moment</p>
-            <p class="step-city">Hanoï</p>
-            <p class="step-what">Licence 3 Informatique, double diplôme</p>
-            <p class="step-where">Université de Lille × USTH</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section id="projets" class="section dark">
-      <h2 class="side">Projets</h2>
-      <div class="content projects">
-
-        <article class="project">
-          <header>
-            <p class="label">01 · oct. 2026 – en cours · Hanoï</p>
-            <h3 class="project-title">PM2.5 Forecast</h3>
-            <p class="project-sub">Prévision de la pollution de l'air · projet d'équipe, USTH</p>
-          </header>
-          <div class="text">
-            <p>Site web, application Android et API REST qui affichent le taux de particules fines (PM2.5) à Hanoï
-              et dans six capitales d'Asie du Sud-Est, avec une prévision à 24, 48 et 72 h.</p>
-            <p>Carte interactive, page par ville avec historique et conseils de santé. La prévision du modèle de l'équipe
-              data science est comparée à celle de CAMS (Copernicus), qui prend le relais en cas de panne.</p>
-            <p>Conception terminée&nbsp;: architecture, schéma PostgreSQL, diagrammes UML, contrats OpenAPI,
-              authentification JWT. Développement en cours (Go, Angular, Android).</p>
-            <p class="label stack">OpenAPI · PostgreSQL · UML · JWT</p>
-          </div>
-          <figure class="project-figure">
+        <article class="post">
+          <p class="label">Projet d'équipe · USTH · depuis octobre 2026</p>
+          <h3>PM2.5 Forecast&nbsp;: prévoir la pollution de l'air à Hanoï</h3>
+          <p>Un site web, une application Android et une API REST qui affichent le taux de particules fines (PM2.5)
+            à Hanoï et dans six capitales d'Asie du Sud-Est, avec une prévision à 24, 48 et 72&nbsp;heures.
+            Carte interactive, page par ville avec historique et conseils de santé&nbsp;; la prévision du modèle
+            de l'équipe data science est comparée à celle de CAMS (Copernicus), qui prend le relais en cas de panne.</p>
+          <p>La conception est terminée&nbsp;: architecture, schéma PostgreSQL, diagrammes UML, contrats OpenAPI,
+            authentification JWT. Le développement continue.</p>
+          <p class="used"><b>Avec</b> Go, Angular, Android, PostgreSQL, OpenAPI, JWT</p>
+          <details>
+            <summary>Voir le diagramme de l'architecture</summary>
             <img src="img/projets/pm25-composants.png" width="1600" height="972" loading="lazy"
                  alt="Diagramme de composants UML : site Angular, application Android, API en Go, service d'authentification, base PostgreSQL et tâches Python du modèle">
-            <figcaption>Diagramme de composants de la plateforme.</figcaption>
+          </details>
+        </article>
+
+        <article class="post">
+          <p class="label">Projet d'équipe · USTH · octobre 2026</p>
+          <h3>USTH Lemmy&nbsp;: un client Android pour Lemmy</h3>
+          <p>Lemmy est une alternative libre à Reddit. Notre application affiche les posts populaires, la recherche,
+            les communautés avec le tri des posts, les discussions et les profils, à partir de l'API REST publique
+            de lemmy.world.</p>
+          <p>Le projet visait d'abord Reddit&nbsp;; quand son API a fermé en 2026, l'équipe est passée à Lemmy
+            en gardant les mêmes écrans.</p>
+          <p class="used"><b>Avec</b> Java, Android, API REST, Volley, Glide</p>
+        </article>
+
+        <article class="post">
+          <p class="label">Projet d'équipe de 4 · USTH · septembre – octobre 2026</p>
+          <h3>Prévoir les annulations d'hôtel</h3>
+          <p>La veille de l'arrivée, peut-on savoir si une réservation sera annulée&nbsp;? Sur 119&nbsp;390 réservations
+            réelles de deux hôtels portugais (2015 – 2017), nous avons audité et nettoyé les données, puis comparé
+            huit modèles. XGBoost a été retenu&nbsp;:</p>
+          <figure class="bars">
+            <div class="bar on"><span class="what">XGBoost, retenu</span><span class="track"><span class="fill w90"></span></span><span class="val">0,90</span></div>
+            <div class="bar"><span class="what">Random forest</span><span class="track"><span class="fill w89"></span></span><span class="val">0,89</span></div>
+            <div class="bar"><span class="what">Régression logistique</span><span class="track"><span class="fill w88"></span></span><span class="val">0,88</span></div>
+            <div class="bar"><span class="what">Toujours «&nbsp;pas annulé&nbsp;»</span><span class="track"><span class="fill w50"></span></span><span class="val">0,50</span></div>
+            <figcaption>ROC-AUC sur les arrivées de 2017, quatre des huit modèles.</figcaption>
           </figure>
-        </article>
-
-        <article class="project">
-          <header>
-            <p class="label">02 · oct. 2026 · Hanoï</p>
-            <h3 class="project-title">USTH Lemmy</h3>
-            <p class="project-sub">Client Android · projet d'équipe, USTH</p>
-          </header>
-          <div class="text">
-            <p>Client Android pour Lemmy, alternative libre à Reddit&nbsp;: posts populaires, recherche, communautés
-              avec tri des posts, discussions, profils.</p>
-            <p>Les données viennent de l'API REST publique de lemmy.world. Le projet visait d'abord Reddit&nbsp;; quand son
-              API a fermé en 2026, l'équipe est passée à Lemmy en gardant les mêmes écrans.</p>
-            <p class="label stack">Java · Android · API REST · Volley · Glide</p>
-          </div>
-        </article>
-
-        <article class="project">
-          <header>
-            <p class="label">03 · sept. – oct. 2026 · Hanoï</p>
-            <h3 class="project-title">Annulations d'hôtel</h3>
-            <p class="project-sub">Science des données · projet d'équipe (4 personnes), USTH</p>
-          </header>
-          <div class="text">
-            <p>Prévision du risque d'annulation d'une réservation la veille de l'arrivée, sur 119&nbsp;390 réservations
-              réelles de deux hôtels portugais (2015–2017).</p>
-            <p>Audit et nettoyage des données, comparaison de 8 modèles&nbsp;; modèle retenu&nbsp;: XGBoost, ROC-AUC de 0,90
-              sur l'année de test.</p>
-            <p class="label stack">Python · pandas · scikit-learn · XGBoost · matplotlib</p>
-          </div>
-          <figure class="project-figure">
+          <p class="used"><b>Avec</b> Python, pandas, scikit-learn, XGBoost, matplotlib</p>
+          <details>
+            <summary>Voir le graphique des huit modèles</summary>
             <img src="img/projets/hotels-modeles.png" width="1600" height="560" loading="lazy"
                  alt="Graphique en barres : ROC-AUC des huit modèles sur les arrivées de 2017, XGBoost et histogram boosting en tête à 0,900">
-            <figcaption>ROC-AUC des modèles sur les arrivées de 2017.</figcaption>
-          </figure>
+          </details>
         </article>
 
-        <article class="project">
-          <header>
-            <p class="label">04 · oct. – nov. 2026</p>
-            <h3 class="project-title">Ce site</h3>
-            <p class="project-sub">Projet personnel</p>
-          </header>
-          <div class="text">
-            <p>Écrit à la main en HTML, CSS et JavaScript, sans framework. Sur la couverture, une bande rouge traverse
-              le nom et remonte quand on fait défiler.</p>
-            <p>Publié sur GitHub Pages à chaque push, avec GitHub Actions.</p>
-            <p class="label stack">HTML · CSS · JavaScript · GitHub Actions</p>
-            <p class="version">Version affichée&nbsp;: <a href="https://github.com/rogirouge/portfolio/commits/main" data-version>copie locale</a></p>
-            <p><a class="link" href="https://github.com/rogirouge/portfolio">Voir le code sur GitHub</a></p>
-          </div>
+        <article class="post">
+          <p class="label">Projet personnel · octobre – décembre 2026</p>
+          <h3>Ce site</h3>
+          <p>Écrit à la main en HTML, CSS et JavaScript, sans framework. En haut de la page, un avion en papier
+            suit mon parcours de Berck à Hanoï.</p>
+          <p>À chaque push, GitHub Actions vérifie le HTML, construit une image Docker (nginx) et publie le site
+            sur GitHub Pages.</p>
+          <p class="used"><b>Avec</b> HTML, CSS, JavaScript, GitHub Actions, Docker</p>
+          <p class="version">Version affichée&nbsp;: <a href="https://github.com/rogirouge/portfolio/commits/main" data-version>copie locale</a></p>
+          <a class="more" href="https://github.com/rogirouge/portfolio">Voir le code sur GitHub <span aria-hidden="true">→</span></a>
         </article>
+      </section>
 
-      </div>
-    </section>
+      <section id="parcours">
+        <p class="label">D'où je viens</p>
+        <h2>Parcours</h2>
+        <p class="sub">Du bac à Berck à la licence à Hanoï.</p>
+        <ol class="timeline">
+          <li>
+            <p class="label">2020 – 2023 · Berck</p>
+            <h3>Baccalauréat général</h3>
+            <p>Lycée Jan Lavezzari</p>
+          </li>
+          <li>
+            <p class="label">2023 – 2024 · Amiens</p>
+            <h3>Classe préparatoire MP2I</h3>
+            <p>Lycée Louis Thuillier</p>
+          </li>
+          <li>
+            <p class="label">2024 – 2026 · Lille</p>
+            <h3>Licence 1 Informatique – Mathématiques, puis Licence 2 Informatique</h3>
+            <p>Université de Lille</p>
+          </li>
+          <li class="now">
+            <p class="label">2026 – 2027 · Hanoï · en ce moment</p>
+            <h3>Licence 3 Informatique, double diplôme</h3>
+            <p>Université de Lille × USTH</p>
+          </li>
+        </ol>
+      </section>
 
-    <section id="competences" class="section dark">
-      <h2 class="side">Compétences</h2>
-      <div class="content skills">
-        <div>
-          <h3 class="label">Langages</h3>
-          <ul class="words"><li>Java</li><li>C</li><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li><li>PHP</li><li>HTML/CSS</li></ul>
-        </div>
-        <div>
-          <h3 class="label">Technologies</h3>
-          <ul class="words"><li>Android</li><li>React</li><li>React Native</li><li>PostgreSQL</li><li>Supabase</li><li>API REST</li></ul>
-        </div>
-        <div>
-          <h3 class="label">Outils</h3>
-          <ul class="words"><li>Git</li><li>Linux</li><li>JUnit</li><li>OpenAPI</li><li>UML</li></ul>
-        </div>
-        <div>
-          <h3 class="label">Langues</h3>
-          <ul class="words langs">
-            <li>Russe <small>langue maternelle</small></li>
-            <li>Français <small>courant (C1)</small></li>
-            <li>Anglais <small>avancé (B2)</small></li>
-          </ul>
-        </div>
-      </div>
-    </section>
+    </div>
 
-    <section id="contact" class="section dark">
-      <h2 class="side">Contact</h2>
-      <div class="content">
-        <p class="lead">Une question sur mon parcours, un stage, un projet&nbsp;? Écrivez-moi.</p>
-        <p class="mail"><a href="mailto:igor.belyaev1899@gmail.com">igor.belyaev1899<wbr>@gmail.com</a></p>
+    <aside>
+      <section id="competences">
+        <h2>Compétences</h2>
+        <dl class="skills">
+          <div><dt>Langages</dt><dd>Java, C, Python, TypeScript, JavaScript, SQL, PHP, HTML/CSS</dd></div>
+          <div><dt>Technologies</dt><dd>Android, React, React Native, PostgreSQL, Supabase, API REST</dd></div>
+          <div><dt>Outils</dt><dd>Git, Linux, JUnit, OpenAPI, UML</dd></div>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Langues</h2>
+        <ul class="langs">
+          <li>Russe <span>maternelle</span></li>
+          <li>Français <span>courant (C1)</span></li>
+          <li>Anglais <span>avancé (B2)</span></li>
+        </ul>
+      </section>
+
+      <section id="contact">
+        <h2>M'écrire</h2>
+        <p>Une question sur mon parcours, un stage, un projet&nbsp;? Écrivez-moi&nbsp;:</p>
+        <p><a class="mail" href="mailto:igor.belyaev1899@gmail.com">igor.belyaev1899<wbr>@gmail.com</a></p>
         <p class="contact-links">
           <button type="button" class="copy" hidden>Copier l'adresse</button>
-          <a class="link" href="cv/CV_Igor_Belyaev.pdf">CV (PDF)</a>
-          <a class="link" href="https://github.com/rogirouge">GitHub</a>
+          <a class="ulink" href="cv/CV_Igor_Belyaev.pdf">CV (PDF)</a>
+          <a class="ulink" href="https://github.com/rogirouge">GitHub</a>
         </p>
-      </div>
-    </section>
-
+      </section>
+    </aside>
   </main>
 
-  <footer class="footer">
-    <p>© 2026 Igor Belyaev. Écrit à la main en HTML, CSS et JavaScript.</p>
+  <footer class="foot">
+    <div class="wrap">© 2026 Igor Belyaev. Écrit à la main en HTML, CSS et JavaScript.</div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>
