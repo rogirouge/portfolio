@@ -22,14 +22,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <!-- ?v= : le cache garde les fichiers une heure, on change le numéro à chaque refonte -->
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <!-- ?v= : le cache garde les fichiers une heure, on change le numéro quand ils changent -->
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <script src="js/theme.js?v=3"></script>
 </head>
 <body>
 
   <a class="skip" href="#contenu">Aller au contenu</a>
 
-  <header class="sky">
+  <header class="sky play" id="top">
     <div class="wrap">
       <div class="top">
         <a class="logo" href="./">Igor<span>.</span>Belyaev</a>
@@ -40,11 +41,19 @@
           <a href="#contact">Contact</a>
           <a href="cv/CV_Igor_Belyaev.pdf">CV</a>
         </nav>
+        <!-- soleil qui devient lune : le site passe en mode nuit -->
+        <button type="button" class="theme" aria-pressed="false" aria-label="Mode nuit" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <mask id="sun-cut"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="24" cy="2" r="7" fill="#000"/></mask>
+            <circle class="core" cx="12" cy="12" r="9" mask="url(#sun-cut)"/>
+            <g class="rays"><path d="M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M4.6 19.4L6 18M18 6l1.4-1.4"/></g>
+          </svg>
+        </button>
       </div>
 
       <div class="intro">
         <p class="hello">Bonjour&nbsp;!</p>
-        <h1>Je m'appelle Igor et j'étudie l'informatique entre Lille et Hanoï.</h1>
+        <h1>Je m'appelle Igor et j'étudie l'informatique entre Lille et <span class="hl">Hanoï<svg class="scribble" viewBox="0 0 120 16" aria-hidden="true"><path pathLength="100" d="M3 10 C 25 4, 45 13, 65 8 S 100 5, 117 9"/></svg></span>.</h1>
         <p class="lead">Je suis en troisième année de licence, en double diplôme entre l'Université de Lille et l'USTH.
           Je programme surtout en Java et j'aime construire des applications à plusieurs&nbsp;: une plateforme
           qui prévoit la pollution de l'air, un client Android, un modèle de données. Voici ce que j'ai fait.</p>
@@ -55,26 +64,96 @@
       </div>
     </div>
 
-    <!-- Le parcours dessiné : Berck, Amiens, Lille, Hanoï. Un avion en papier suit le trajet à l'ouverture.
-         Décoratif : les mêmes informations sont dans la section Parcours. -->
+    <!-- Le parcours dessiné : Berck, Amiens, Lille, Hanoï. Un avion en papier suit le trajet à l'ouverture,
+         un clic le relance. Décoratif : les mêmes informations sont dans la section Parcours. -->
     <div class="route wrap" aria-hidden="true">
       <svg viewBox="0 0 1140 500">
-        <g class="drift"><g class="cloud"><circle cx="800" cy="52" r="22"/><circle cx="828" cy="42" r="30"/><circle cx="862" cy="52" r="22"/><rect x="784" y="50" width="96" height="24" rx="12"/></g></g>
-        <g class="drift slow"><g class="cloud"><circle cx="700" cy="166" r="16"/><circle cx="722" cy="158" r="22"/><circle cx="746" cy="168" r="16"/><rect x="688" y="166" width="72" height="18" rx="9"/></g></g>
-        <g class="cloud faint"><circle cx="1010" cy="300" r="18"/><circle cx="1035" cy="290" r="26"/><circle cx="1064" cy="302" r="18"/><rect x="996" y="300" width="84" height="20" rx="10"/></g>
+        <defs>
+          <mask id="moon-cut"><circle cx="945" cy="38" r="17" fill="#fff"/><circle cx="953" cy="31" r="14" fill="#000"/></mask>
+        </defs>
+
+        <!-- la nuit : une lune et des étoiles -->
+        <g class="night">
+          <circle class="moon" cx="945" cy="38" r="17" mask="url(#moon-cut)"/>
+          <g class="stars">
+            <circle cx="640" cy="28" r="1.6"/><circle class="s2" cx="700" cy="96" r="1.2"/><circle class="s3" cx="765" cy="22" r="1.4"/>
+            <circle cx="880" cy="120" r="1.2"/><circle class="s2" cx="905" cy="70" r="1.6"/><circle class="s3" cx="1090" cy="20" r="1.5"/>
+            <circle cx="1125" cy="60" r="1.1"/><circle class="s2" cx="1120" cy="215" r="1.3"/><circle class="s3" cx="860" cy="250" r="1.2"/>
+            <circle cx="930" cy="300" r="1.5"/><circle class="s2" cx="1105" cy="345" r="1.2"/><circle class="s3" cx="960" cy="420" r="1.6"/>
+            <circle cx="840" cy="390" r="1.2"/><circle class="s2" cx="760" cy="455" r="1.4"/><circle class="s3" cx="1050" cy="470" r="1.2"/>
+            <circle cx="580" cy="470" r="1.3"/><circle class="s2" cx="540" cy="330" r="1.1"/><circle class="s3" cx="250" cy="320" r="1.3"/>
+            <circle cx="200" cy="480" r="1.2"/><circle class="s2" cx="420" cy="300" r="1.2"/><circle class="s3" cx="30" cy="330" r="1.4"/>
+          </g>
+        </g>
+
+        <!-- le jour : des nuages qui dérivent et suivent un peu la souris -->
+        <g class="drift"><g class="cloud c1"><circle cx="800" cy="52" r="22"/><circle cx="828" cy="42" r="30"/><circle cx="862" cy="52" r="22"/><rect x="784" y="50" width="96" height="24" rx="12"/></g></g>
+        <g class="drift slow"><g class="cloud c2"><circle cx="700" cy="166" r="16"/><circle cx="722" cy="158" r="22"/><circle cx="746" cy="168" r="16"/><rect x="688" y="166" width="72" height="18" rx="9"/></g></g>
+        <g class="cloud c3"><circle cx="1010" cy="300" r="18"/><circle cx="1035" cy="290" r="26"/><circle cx="1064" cy="302" r="18"/><rect x="996" y="300" width="84" height="20" rx="10"/></g>
 
         <path class="trail" d="M80 400 C 200 330, 300 400, 390 365 S 560 262, 680 250 S 900 120, 1050 95"/>
 
-        <g class="city"><circle class="pin" cx="80" cy="400" r="9"/>
-          <g class="tag"><rect x="21" y="434" width="118" height="50" rx="12"/><text class="name" x="80" y="456">Berck</text><text class="years" x="80" y="474">2020 – 2023</text></g></g>
-        <g class="city"><circle class="pin" cx="390" cy="365" r="9"/>
-          <g class="tag"><rect x="331" y="399" width="118" height="50" rx="12"/><text class="name" x="390" y="421">Amiens</text><text class="years" x="390" y="439">2023 – 2024</text></g></g>
-        <g class="city"><circle class="pin" cx="680" cy="250" r="9"/>
-          <g class="tag"><rect x="621" y="284" width="118" height="50" rx="12"/><text class="name" x="680" y="306">Lille</text><text class="years" x="680" y="324">2024 – 2026</text></g></g>
-        <g class="city now"><circle class="pin" cx="1050" cy="95" r="12"/>
-          <g class="tag"><rect x="991" y="129" width="118" height="50" rx="12"/><text class="name" x="1050" y="151">Hanoï</text><text class="years" x="1050" y="169">depuis 2026</text></g></g>
+        <!-- Berck : les cabines de plage -->
+        <g class="city">
+          <circle class="pin" cx="80" cy="400" r="9"/>
+          <g class="tag">
+            <rect x="0" y="430" width="160" height="56" rx="14"/>
+            <g transform="translate(12 440)">
+              <path class="ds" d="M3 33V17l7-8 7 8v16z"/><path class="st-a" d="M7 19v14M13 19v14"/><path class="dl" d="M3 33V17l7-8 7 8v16"/>
+              <path class="ds" d="M19 33V19l7-8 7 8v14z"/><path class="st-b" d="M23 21v12M29 21v12"/><path class="dl" d="M19 33V19l7-8 7 8v14"/>
+              <path class="dl" d="M1 33.5h34"/>
+            </g>
+            <text class="name" x="58" y="455">Berck</text><text class="years" x="58" y="474">2020 – 2023</text>
+          </g>
+          <g class="bubble"><rect x="30" y="348" width="100" height="28" rx="10"/><path d="M74 376l6 7 6-7z"/><text x="80" y="367">bac général</text></g>
+        </g>
 
-        <g class="plane"><path class="wing" d="M-14 -9 L18 0 L-14 9 L-8 0 Z"/><path class="fold" d="M-8 0 L18 0"/></g>
+        <!-- Amiens : la cathédrale -->
+        <g class="city">
+          <circle class="pin" cx="390" cy="365" r="9"/>
+          <g class="tag">
+            <rect x="310" y="395" width="160" height="56" rx="14"/>
+            <g transform="translate(322 405)">
+              <path class="dl" d="M18 2v8"/>
+              <path class="ds" d="M4 34V12l4-4 4 4v22z"/><path class="ds" d="M24 34V12l4-4 4 4v22z"/>
+              <path class="ds" d="M12 34V17l6-7 6 7v17z"/>
+              <circle class="da" cx="18" cy="21" r="3"/><path class="dl" d="M15 34v-5a3 3 0 0 1 6 0v5"/>
+            </g>
+            <text class="name" x="368" y="420">Amiens</text><text class="years" x="368" y="439">2023 – 2024</text>
+          </g>
+          <g class="bubble"><rect x="342" y="313" width="96" height="28" rx="10"/><path d="M384 341l6 7 6-7z"/><text x="390" y="332">prépa MP2I</text></g>
+        </g>
+
+        <!-- Lille : le beffroi -->
+        <g class="city">
+          <circle class="pin" cx="680" cy="250" r="9"/>
+          <g class="tag">
+            <rect x="600" y="280" width="160" height="56" rx="14"/>
+            <g transform="translate(612 290)">
+              <path class="ds" d="M3 34V24h30v10z"/><path class="ds" d="M14 34V9h8v25z"/><path class="ds" d="M13 9l5-7 5 7z"/>
+              <circle class="da" cx="18" cy="15" r="2.2"/><path class="dl" d="M7 28v3M10 28v3M26 28v3M29 28v3"/>
+            </g>
+            <text class="name" x="658" y="305">Lille</text><text class="years" x="658" y="324">2024 – 2026</text>
+          </g>
+          <g class="bubble"><rect x="620" y="198" width="120" height="28" rx="10"/><path d="M674 226l6 7 6-7z"/><text x="680" y="217">licence 1 et 2</text></g>
+        </g>
+
+        <!-- Hanoï : la pagode au pilier unique -->
+        <g class="city now">
+          <circle class="pin" cx="1050" cy="95" r="12"/>
+          <g class="tag">
+            <rect x="970" y="125" width="160" height="56" rx="14"/>
+            <g transform="translate(982 135)">
+              <path class="ds" d="M16 26h4v7h-4z"/><path class="ds" d="M9 22h18v4H9z"/><path class="ds" d="M11 14h14v8H11z"/>
+              <path class="roof" d="M5 15c4-1 6-4 8-7h10c2 3 4 6 8 7-7-1.5-19-1.5-26 0z"/>
+              <path class="dl" d="M2 34q3-2 6 0t6 0 6 0 6 0 6 0 6 0"/>
+            </g>
+            <text class="name" x="1028" y="150">Hanoï</text><text class="years" x="1028" y="169">depuis 2026</text>
+          </g>
+          <g class="bubble"><rect x="1006" y="43" width="88" height="28" rx="10"/><path d="M1044 71l6 7 6-7z"/><text x="1050" y="62">licence 3</text></g>
+        </g>
+
+        <g class="plane"><circle class="hit" r="24"/><path class="wing" d="M-14 -9 L18 0 L-14 9 L-8 0 Z"/><path class="fold" d="M-8 0 L18 0"/><circle class="light" cx="-13" cy="0" r="2"/></g>
       </svg>
     </div>
   </header>
@@ -140,10 +219,11 @@
           <p class="label">Projet personnel · octobre – décembre 2026</p>
           <h3>Ce site</h3>
           <p>Écrit à la main en HTML, CSS et JavaScript, sans framework. En haut de la page, un avion en papier
-            suit mon parcours de Berck à Hanoï.</p>
+            suit mon parcours de Berck à Hanoï&nbsp;: un clic dessus le relance, et le petit soleil du menu fait
+            tomber la nuit.</p>
           <p>À chaque push, GitHub Actions vérifie le HTML, construit une image Docker (nginx) et publie le site
             sur GitHub Pages.</p>
-          <p class="used"><b>Avec</b> HTML, CSS, JavaScript, GitHub Actions, Docker</p>
+          <p class="used"><b>Avec</b> HTML, CSS, JavaScript, SVG, GitHub Actions, Docker</p>
           <p class="version">Version affichée&nbsp;: <a href="https://github.com/rogirouge/portfolio/commits/main" data-version>copie locale</a></p>
           <a class="more" href="https://github.com/rogirouge/portfolio">Voir le code sur GitHub <span aria-hidden="true">→</span></a>
         </article>
@@ -212,9 +292,12 @@
   </main>
 
   <footer class="foot">
-    <div class="wrap">© 2026 Igor Belyaev. Écrit à la main en HTML, CSS et JavaScript.</div>
+    <div class="wrap">
+      <span>© 2026 Igor Belyaev. Écrit à la main en HTML, CSS et JavaScript.</span>
+      <a class="up" href="#top">Remonter et relancer l'avion <span aria-hidden="true">↑</span></a>
+    </div>
   </footer>
 
-  <script src="js/main.js?v=2"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>
