@@ -413,20 +413,6 @@ button { font: inherit; color: inherit; }
 
 /* colonne de droite */
 aside { display: flex; flex-direction: column; gap: 40px; padding-top: 4px; }
-
-/* « En ce moment » : un point qui bat, comme une diode allumée */
-.now-box { padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
-.now-box h2 { display: flex; align-items: center; gap: 10px; }
-.now-box h2::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--acc);
-  animation: beat 2s ease-out infinite;
-}
-@keyframes beat { 0% { box-shadow: 0 0 0 0 rgba(204, 51, 102, .45); } 70%, 100% { box-shadow: 0 0 0 9px rgba(204, 51, 102, 0); } }
-.now-box b { color: var(--ink); }
 aside h2 { margin-bottom: 12px; font-size: 19px; }
 aside p { color: var(--soft); font-size: 16px; }
 aside p + p { margin-top: 8px; }
