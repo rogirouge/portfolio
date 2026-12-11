@@ -91,6 +91,83 @@
     seen.observe(timeline);
   }
 
+  // ---------- Galerie des schémas : défilement, compteur, vue en grand ----------
+
+  var gallery = document.querySelector('.gallery');
+  if (gallery) {
+    var track = gallery.querySelector('.g-track');
+    var items = Array.prototype.slice.call(track.querySelectorAll('.g-item'));
+    var bar = gallery.querySelector('.g-bar');
+    var count = gallery.querySelector('.g-count');
+    var prev = gallery.querySelector('.g-prev');
+    var next = gallery.querySelector('.g-next');
+    var current = 0;
+
+    var nearest = function () {
+      var best = 0;
+      items.forEach(function (item, k) {
+        if (Math.abs(item.offsetLeft - track.scrollLeft) < Math.abs(items[best].offsetLeft - track.scrollLeft)) best = k;
+      });
+      // tout au bout de la bande, la dernière vignette compte comme affichée
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) best = items.length - 1;
+      return best;
+    };
+    var update = function () {
+      current = nearest();
+      count.textContent = (current + 1) + ' / ' + items.length;
+      prev.disabled = current === 0;
+      next.disabled = current === items.length - 1;
+    };
+    var go = function (k) {
+      k = Math.max(0, Math.min(items.length - 1, k));
+      track.scrollTo({ left: items[k].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+    };
+
+    bar.hidden = false;
+    prev.addEventListener('click', function () { go(current - 1); });
+    next.addEventListener('click', function () { go(current + 1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+
+    // vue en grand ; sans <dialog>, le lien ouvre simplement l'image
+    var box = document.querySelector('.lightbox');
+    if (box && typeof box.showModal === 'function') {
+      var big = box.querySelector('img');
+      var caption = box.querySelector('figcaption');
+      var at = 0;
+      var open = function (k) {
+        at = (k + items.length) % items.length;
+        var item = items[at];
+        big.src = item.querySelector('.g-open').getAttribute('href');
+        big.alt = item.querySelector('img').alt;
+        caption.replaceChildren.apply(caption, Array.prototype.map.call(item.querySelector('figcaption').childNodes, function (n) { return n.cloneNode(true); }));
+        if (!box.open) box.showModal();
+      };
+      items.forEach(function (item, k) {
+        item.querySelector('.g-open').addEventListener('click', function (e) {
+          e.preventDefault();
+          open(k);
+        });
+      });
+      box.querySelector('.lb-close').addEventListener('click', function () { box.close(); });
+      box.querySelector('.lb-prev').addEventListener('click', function () { open(at - 1); });
+      box.querySelector('.lb-next').addEventListener('click', function () { open(at + 1); });
+      box.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') open(at + 1);
+        if (e.key === 'ArrowLeft') open(at - 1);
+      });
+      // un clic à côté du schéma (sur le fond) ferme la vue
+      box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+      // en refermant, on se place sur la même vignette dans la bande
+      box.addEventListener('close', function () { go(at); });
+    }
+  }
+
   // ---------- Copier l'adresse : un petit avion part avec elle ----------
 
   var copy = document.querySelector('.copy');

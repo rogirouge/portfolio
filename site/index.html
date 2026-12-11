@@ -55,8 +55,9 @@
         <p class="hello">Bonjour&nbsp;!</p>
         <h1>Je m'appelle Igor et j'étudie l'informatique entre Lille et <span class="hl">Hanoï<svg class="scribble" viewBox="0 0 120 16" aria-hidden="true"><path pathLength="100" d="M3 10 C 25 4, 45 13, 65 8 S 100 5, 117 9"/></svg></span>.</h1>
         <p class="lead">Je suis en troisième année de licence, en double diplôme entre l'Université de Lille et l'USTH.
-          Je programme surtout en Java et j'aime construire des applications à plusieurs&nbsp;: une plateforme
-          qui prévoit la pollution de l'air, un client Android, un modèle de données. Voici ce que j'ai fait.</p>
+          Ce qui m'intéresse, ce sont les réseaux&nbsp;: je prépare la certification Cisco CCNA et je m'entraîne
+          sur Cisco Packet Tracer. En équipe, j'ai travaillé sur une plateforme qui prévoit la pollution de l'air,
+          un client Android et un modèle de données. Voici ces projets.</p>
         <div class="actions">
           <a class="push" href="#projets"><span>Voir mes projets</span></a>
           <a class="ulink" href="cv/CV_Igor_Belyaev.pdf">Mon CV en PDF</a>
@@ -164,23 +165,60 @@
       <section id="projets">
         <p class="label">Ce que j'ai construit</p>
         <h2>Projets</h2>
-        <p class="sub">Trois projets d'équipe à l'USTH en 2026, et ce site.</p>
+        <p class="sub">Trois projets d'équipe à l'USTH, en 2026.</p>
 
         <article class="post">
-          <p class="label">Projet d'équipe · USTH · depuis octobre 2026</p>
+          <p class="label">Projet d'équipe · USTH · octobre – décembre 2026</p>
           <h3>PM2.5 Forecast&nbsp;: prévoir la pollution de l'air à Hanoï</h3>
           <p>Un site web, une application Android et une API REST qui affichent le taux de particules fines (PM2.5)
             à Hanoï et dans six capitales d'Asie du Sud-Est, avec une prévision à 24, 48 et 72&nbsp;heures.
-            Carte interactive, page par ville avec historique et conseils de santé&nbsp;; la prévision du modèle
-            de l'équipe data science est comparée à celle de CAMS (Copernicus), qui prend le relais en cas de panne.</p>
-          <p>La conception est terminée&nbsp;: architecture, schéma PostgreSQL, diagrammes UML, contrats OpenAPI,
-            authentification JWT. Le développement continue.</p>
-          <p class="used"><b>Avec</b> Go, Angular, Android, PostgreSQL, OpenAPI, JWT</p>
-          <details>
-            <summary>Voir le diagramme de l'architecture</summary>
-            <img src="img/projets/pm25-composants.png" width="1600" height="972" loading="lazy"
-                 alt="Diagramme de composants UML : site Angular, application Android, API en Go, service d'authentification, base PostgreSQL et tâches Python du modèle">
-          </details>
+            Carte interactive, page par ville avec historique et conseils de santé&nbsp;; si le modèle de l'équipe
+            data science est en retard, la prévision de CAMS (Copernicus) prend le relais.</p>
+          <p>L'architecture tient en trois parties&nbsp;: les clients (site Angular, application Android), deux services
+            en Go (l'API et l'authentification par jetons JWT) et une base PostgreSQL. Les échanges passent par HTTPS,
+            les services se connectent à la base en TLS, et GitHub Actions met en ligne par SSH. Voici les schémas
+            de la conception&nbsp;:</p>
+
+          <div class="gallery">
+            <div class="g-track" tabindex="0" aria-label="Schémas du projet PM2.5 Forecast">
+              <figure class="g-item">
+                <a class="g-open" href="img/projets/pm25/deploiement.png"><img src="img/projets/pm25/deploiement-mini.png" width="720" height="341" loading="lazy"
+                   alt="Diagramme de déploiement : navigateur et téléphone Android, trois comptes alwaysdata, serveur PostgreSQL, GitHub Actions et Open-Meteo"></a>
+                <figcaption><b>Déploiement</b> Trois comptes alwaysdata&nbsp;: le site, l'authentification, l'API avec la base. HTTPS côté clients, TLS vers PostgreSQL (port 5432), mise en ligne par SSH.</figcaption>
+              </figure>
+              <figure class="g-item">
+                <a class="g-open" href="img/projets/pm25/composants.png"><img src="img/projets/pm25/composants-mini.png" width="720" height="437" loading="lazy"
+                   alt="Diagramme de composants : site Angular, application Android, API en Go en modules, service d'authentification, base PostgreSQL, tâches Python et Open-Meteo"></a>
+                <figcaption><b>Composants</b> L'API en Go est découpée en modules (villes, qualité de l'air, collecte, prévisions, audit)&nbsp;; elle vérifie les jetons avec les clés publiées par le service d'authentification.</figcaption>
+              </figure>
+              <figure class="g-item">
+                <a class="g-open" href="img/projets/pm25/cas-utilisation.png"><img src="img/projets/pm25/cas-utilisation-mini.png" width="720" height="688" loading="lazy"
+                   alt="Diagramme de cas d'utilisation : visiteur, utilisateur inscrit, administrateur, équipe data science, Open-Meteo et planificateur"></a>
+                <figcaption><b>Cas d'utilisation</b> Qui fait quoi&nbsp;: visiteur, utilisateur inscrit, administrateur, équipe data science et tâches planifiées.</figcaption>
+              </figure>
+              <figure class="g-item">
+                <a class="g-open" href="img/projets/pm25/collecte.png"><img src="img/projets/pm25/collecte-mini.png" width="720" height="666" loading="lazy"
+                   alt="Diagramme d'activité de la collecte horaire : collecteur en Go, base PostgreSQL et tâche de prévision en Python"></a>
+                <figcaption><b>Chaque heure</b> À H+05, le collecteur interroge Open-Meteo (trois essais) et enregistre les mesures&nbsp;; à H+20, la tâche Python calcule la prévision.</figcaption>
+              </figure>
+              <figure class="g-item">
+                <a class="g-open" href="img/projets/pm25/base.png"><img src="img/projets/pm25/base-mini.png" width="720" height="423" loading="lazy"
+                   alt="Schéma entité-association de la base PostgreSQL : villes, mesures horaires, météo, prévisions, versions du modèle, comptes et jetons"></a>
+                <figcaption><b>Base de données</b> Villes, mesures horaires de qualité de l'air et de météo, prévisions du modèle et de CAMS, comptes et jetons.</figcaption>
+              </figure>
+              <figure class="g-item">
+                <a class="g-open" href="img/projets/pm25/prevision.png"><img src="img/projets/pm25/prevision-mini.png" width="720" height="579" loading="lazy"
+                   alt="Diagramme de séquence d'une demande de prévision, avec repli sur CAMS"></a>
+                <figcaption><b>Demande de prévision</b> L'API renvoie la prévision du modèle si elle a moins de deux heures, sinon celle de CAMS.</figcaption>
+              </figure>
+            </div>
+            <div class="g-bar" hidden>
+              <span class="g-count" aria-live="polite">1 / 6</span>
+              <span class="g-nav"><button type="button" class="g-prev" aria-label="Schéma précédent">←</button><button type="button" class="g-next" aria-label="Schéma suivant">→</button></span>
+            </div>
+          </div>
+
+          <p class="used"><b>Avec</b> Go, Angular, Android, PostgreSQL, HTTPS et TLS, JWT, OpenAPI, UML</p>
         </article>
 
         <article class="post">
@@ -208,24 +246,6 @@
             <figcaption>ROC-AUC sur les arrivées de 2017, quatre des huit modèles.</figcaption>
           </figure>
           <p class="used"><b>Avec</b> Python, pandas, scikit-learn, XGBoost, matplotlib</p>
-          <details>
-            <summary>Voir le graphique des huit modèles</summary>
-            <img src="img/projets/hotels-modeles.png" width="1600" height="560" loading="lazy"
-                 alt="Graphique en barres : ROC-AUC des huit modèles sur les arrivées de 2017, XGBoost et histogram boosting en tête à 0,900">
-          </details>
-        </article>
-
-        <article class="post">
-          <p class="label">Projet personnel · octobre – décembre 2026</p>
-          <h3>Ce site</h3>
-          <p>Écrit à la main en HTML, CSS et JavaScript, sans framework. En haut de la page, un avion en papier
-            suit mon parcours de Berck à Hanoï&nbsp;: un clic dessus le relance, et le petit soleil du menu fait
-            tomber la nuit.</p>
-          <p>À chaque push, GitHub Actions vérifie le HTML, construit une image Docker (nginx) et publie le site
-            sur GitHub Pages.</p>
-          <p class="used"><b>Avec</b> HTML, CSS, JavaScript, SVG, GitHub Actions, Docker</p>
-          <p class="version">Version affichée&nbsp;: <a href="https://github.com/rogirouge/portfolio/commits/main" data-version>copie locale</a></p>
-          <a class="more" href="https://github.com/rogirouge/portfolio">Voir le code sur GitHub <span aria-hidden="true">→</span></a>
         </article>
       </section>
 
@@ -260,12 +280,19 @@
     </div>
 
     <aside>
+      <section class="now-box">
+        <h2>En ce moment</h2>
+        <p>Je prépare la certification <b>Cisco CCNA (200-301)</b>&nbsp;: modèle TCP/IP, adressage, commutation
+          et routage, avec des labos sur Cisco Packet Tracer.</p>
+      </section>
+
       <section id="competences">
         <h2>Compétences</h2>
         <dl class="skills">
-          <div><dt>Langages</dt><dd>Java, C, Python, TypeScript, JavaScript, SQL, PHP, HTML/CSS</dd></div>
-          <div><dt>Technologies</dt><dd>Android, React, React Native, PostgreSQL, Supabase, API REST</dd></div>
-          <div><dt>Outils</dt><dd>Git, Linux, JUnit, OpenAPI, UML</dd></div>
+          <div><dt>Réseaux</dt><dd>TCP/IP, adressage IP, commutateurs et routeurs, Cisco Packet Tracer</dd></div>
+          <div><dt>Systèmes et déploiement</dt><dd>Linux, Git, Docker, nginx, GitHub Actions</dd></div>
+          <div><dt>Bases de données</dt><dd>PostgreSQL, SQL, Supabase</dd></div>
+          <div><dt>Développement</dt><dd>Java, Python, C, JavaScript, TypeScript, Android, UML</dd></div>
         </dl>
       </section>
 
@@ -291,9 +318,19 @@
     </aside>
   </main>
 
+  <!-- les schémas en grand ; sans JavaScript, chaque vignette ouvre simplement l'image -->
+  <dialog class="lightbox" aria-label="Schéma en grand">
+    <figure><img src="img/projets/pm25/deploiement.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+    <button type="button" class="lb-close" aria-label="Fermer">×</button>
+    <button type="button" class="lb-prev" aria-label="Schéma précédent">←</button>
+    <button type="button" class="lb-next" aria-label="Schéma suivant">→</button>
+  </dialog>
+
   <footer class="foot">
     <div class="wrap">
-      <span>© 2026 Igor Belyaev. Écrit à la main en HTML, CSS et JavaScript.</span>
+      <span>© 2026 Igor Belyaev. Site écrit à la main en HTML, CSS et JavaScript,
+        <a href="https://github.com/rogirouge/portfolio">code sur GitHub</a>,
+        version&nbsp;: <a href="https://github.com/rogirouge/portfolio/commits/main" data-version>copie locale</a>.</span>
       <a class="up" href="#top">Remonter et relancer l'avion <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
