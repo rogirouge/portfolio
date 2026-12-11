@@ -54,8 +54,8 @@
       <div class="intro">
         <p class="hello">Bonjour&nbsp;!</p>
         <h1>Je m'appelle Igor et j'étudie l'informatique entre Lille et <span class="hl">Hanoï<svg class="scribble" viewBox="0 0 120 16" aria-hidden="true"><path pathLength="100" d="M3 10 C 25 4, 45 13, 65 8 S 100 5, 117 9"/></svg></span>.</h1>
-        <p class="lead">Je suis en 3<sup>e</sup> année de licence informatique à l'USTH, en double diplôme avec l'Université
-          de Lille. Je prépare la certification Cisco CCNA et je souhaite poursuivre en master réseaux à la rentrée 2027.</p>
+        <p class="lead">Je suis en 3<sup>e</sup> année de licence informatique à l'Université des Sciences et des Technologies
+          de Hanoï (USTH), en double diplôme avec l'Université de Lille. Je prépare la certification Cisco CCNA et je souhaite poursuivre en master réseaux à la rentrée 2027.</p>
         <div class="actions">
           <a class="push" href="#projets"><span>Voir mes projets</span></a>
           <a class="ulink" href="cv/CV_Igor_Belyaev.pdf">Mon CV en PDF</a>
@@ -216,15 +216,21 @@
         </article>
 
         <article class="post">
-          <p class="label">Projet d'équipe · cours de développement mobile · USTH · octobre 2026</p>
+          <p class="label">Projet d'équipe · USTH · octobre 2026</p>
           <h3>Lemmy&nbsp;: un client Android</h3>
-          <p>Une application Android en Java pour Lemmy, l'alternative libre à Reddit. Elle a cinq écrans&nbsp;: les posts
-            populaires, la recherche de communautés, la page d'une communauté, une discussion avec ses commentaires
-            et le profil d'un utilisateur.</p>
-          <p>L'application lit les données publiques de l'instance lemmy.world, sans compte ni clé d'API. Les requêtes
-            HTTP vers l'API REST passent par Volley, les réponses JSON deviennent des objets Java, et les images
-            sont chargées avec Glide.</p>
-          <p class="used"><b>Avec</b> Java, Android, Material 3, Volley, Glide, API REST</p>
+          <p>Un client Android en Java pour Lemmy, l'alternative libre à Reddit&nbsp;: posts, communautés, discussions
+            et profils. Les requêtes HTTP vers l'API REST publique de lemmy.world passent par Volley, et les réponses
+            JSON sont converties en objets Java.</p>
+          <p class="used"><b>Avec</b> Java, Android, Volley, Glide, API REST</p>
+        </article>
+
+        <article class="post">
+          <p class="label">Projet d'équipe · deep learning · USTH · octobre 2026</p>
+          <h3>Compréhension de graphiques par des modèles vision-langage</h3>
+          <p>Évaluation de petits modèles vision-langage open source (Qwen2-VL-2B, SmolVLM) sur les questions du jeu
+            de test ChartQA, à propos de graphiques réels en barres, en courbes et en secteurs. Comparaison avec le même
+            modèle sans l'image, tests de robustesse (résolution, couleur, chain-of-thought) et analyse des erreurs.</p>
+          <p class="used"><b>Avec</b> Python, Hugging Face Transformers</p>
         </article>
 
         <article class="post">
