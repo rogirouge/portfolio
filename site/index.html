@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
   <!-- ?v= : le cache garde les fichiers une heure, on change le numéro quand ils changent -->
-  <link rel="stylesheet" href="css/style.css?v=5">
-  <script src="js/theme.js?v=5"></script>
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <script src="js/theme.js?v=6"></script>
 </head>
 <body>
 
@@ -161,20 +161,17 @@
     <div class="col">
 
       <section id="projets">
-        <p class="label">Ce que j'ai construit</p>
         <h2>Projets</h2>
-        <p class="sub">Réalisés à l'USTH, en 2026.</p>
 
         <article class="post">
-          <p class="label">Projet d'équipe · USTH · octobre – décembre 2026</p>
+          <p class="label">Projet d'équipe · USTH · octobre 2026 – janvier 2027</p>
           <h3>PM2.5 Forecast&nbsp;: prévoir la pollution de l'air à Hanoï</h3>
           <p>Un site web, une application Android et une API REST qui affichent le taux de particules fines (PM2.5)
             à Hanoï et dans six capitales d'Asie du Sud-Est, avec une prévision à 24, 48 et 72&nbsp;heures.
             Carte interactive, page par ville avec historique et conseils de santé.</p>
-          <p>L'architecture tient en trois parties&nbsp;: les clients (site Angular, application Android), deux services
-            en Go (l'API et l'authentification par jetons JWT) et une base PostgreSQL. Les échanges passent par HTTPS,
-            les services se connectent à la base en TLS, et GitHub Actions met en ligne par SSH. Voici les schémas
-            de la conception&nbsp;:</p>
+          <p>Le site Angular et l'application Android communiquent avec deux services en Go, l'API et le service
+            d'authentification par jetons JWT. Les données sont stockées dans PostgreSQL. Les échanges passent
+            par HTTPS, les services se connectent à la base en TLS, et GitHub Actions met en ligne par SSH.</p>
 
           <div class="gallery">
             <div class="g-track" tabindex="0" aria-label="Schémas du projet PM2.5 Forecast">
@@ -191,7 +188,7 @@
               <figure class="g-item">
                 <a class="g-open" href="img/projets/pm25/cas-utilisation.png"><img src="img/projets/pm25/cas-utilisation-mini.png" width="720" height="688" loading="lazy"
                    alt="Diagramme de cas d'utilisation : visiteur, utilisateur inscrit, administrateur, équipe data science, Open-Meteo et planificateur"></a>
-                <figcaption><b>Cas d'utilisation</b> Qui fait quoi&nbsp;: visiteur, utilisateur inscrit, administrateur, équipe data science et tâches planifiées.</figcaption>
+                <figcaption><b>Cas d'utilisation</b> Visiteur, utilisateur inscrit, administrateur, équipe data science et tâches planifiées.</figcaption>
               </figure>
               <figure class="g-item">
                 <a class="g-open" href="img/projets/pm25/collecte.png"><img src="img/projets/pm25/collecte-mini.png" width="720" height="666" loading="lazy"
@@ -206,7 +203,7 @@
               <figure class="g-item">
                 <a class="g-open" href="img/projets/pm25/prevision.png"><img src="img/projets/pm25/prevision-mini.png" width="720" height="579" loading="lazy"
                    alt="Diagramme de séquence d'une demande de prévision : de l'application à l'API, puis à la base de données"></a>
-                <figcaption><b>Demande de prévision</b> Le trajet d'une requête, de l'application à l'API, puis à la base de données.</figcaption>
+                <figcaption><b>Demande de prévision</b> De l'application à l'API, puis à la base de données.</figcaption>
               </figure>
             </div>
             <div class="g-bar" hidden>
@@ -219,30 +216,30 @@
         </article>
 
         <article class="post">
-          <p class="label">Projet d'équipe · USTH · octobre 2026</p>
+          <p class="label">Projet d'équipe · cours de développement mobile · USTH · octobre 2026</p>
           <h3>Lemmy&nbsp;: un client Android</h3>
-          <p>Un client Android pour Lemmy, l'alternative libre à Reddit&nbsp;: posts populaires, recherche, communautés
-            avec le tri des posts (hot, new, top), discussions et profils.</p>
-          <p>Les données viennent de l'API REST publique de lemmy.world, en JSON.</p>
-          <p class="used"><b>Avec</b> Java, Android, API REST, Volley, Glide</p>
+          <p>Une application Android en Java pour Lemmy, l'alternative libre à Reddit. Elle a cinq écrans&nbsp;: les posts
+            populaires, la recherche de communautés, la page d'une communauté, une discussion avec ses commentaires
+            et le profil d'un utilisateur.</p>
+          <p>L'application lit les données publiques de l'instance lemmy.world, sans compte ni clé d'API. Les requêtes
+            HTTP vers l'API REST passent par Volley, les réponses JSON deviennent des objets Java, et les images
+            sont chargées avec Glide.</p>
+          <p class="used"><b>Avec</b> Java, Android, Material 3, Volley, Glide, API REST</p>
         </article>
 
         <article class="post">
           <p class="label">Projet individuel · data mining · USTH · novembre 2026</p>
           <h3>Analyse en composantes principales de deux jeux de données</h3>
-          <p>Deux jeux de données réels&nbsp;: les résultats scolaires d'élèves de deux lycées portugais (UCI) et la qualité
-            de 1&nbsp;338 cafés notés par le CQI. Exploration, nettoyage et préparation des données, statistiques
-            descriptives et corrélations, puis ACP&nbsp;: nombre de composantes à garder, variance expliquée, projection
-            en deux dimensions et comparaison avec les données d'origine.</p>
+          <p>Étude de deux jeux de données réels, les résultats scolaires d'élèves de deux lycées portugais (UCI)
+            et la qualité de 1&nbsp;338 cafés notés par le CQI. Nettoyage et préparation des données, statistiques
+            descriptives, corrélations, puis analyse en composantes principales et projection en deux dimensions.</p>
           <p class="used"><b>Avec</b> Python, pandas, scikit-learn, matplotlib, seaborn</p>
           <a class="doc" href="docs/PCA_report_Igor_Belyaev.pdf">Lire le rapport (PDF, 22 pages, en anglais) <span aria-hidden="true">→</span></a>
         </article>
       </section>
 
       <section id="parcours">
-        <p class="label">D'où je viens</p>
         <h2>Parcours</h2>
-        <p class="sub">Du bac à Berck à la licence à Hanoï.</p>
         <ol class="timeline">
           <li>
             <p class="label">2020 – 2023 · Berck</p>
@@ -272,8 +269,7 @@
     <aside>
       <section class="now-box">
         <h2>En ce moment</h2>
-        <p>Je prépare la certification <b>Cisco CCNA (200-301)</b>&nbsp;: modèle TCP/IP, adressage, commutation
-          et routage.</p>
+        <p>Licence 3 à l'USTH, à Hanoï, et préparation de la certification <b>Cisco CCNA (200-301)</b>.</p>
       </section>
 
       <section id="competences">
@@ -295,8 +291,7 @@
       </section>
 
       <section id="contact">
-        <h2>M'écrire</h2>
-        <p>Une question sur mon parcours, un stage, un projet&nbsp;? Écrivez-moi&nbsp;:</p>
+        <h2>Contact</h2>
         <p><a class="mail" href="mailto:igor.belyaev1899@gmail.com">igor.belyaev1899<wbr>@gmail.com</a></p>
         <p class="contact-links">
           <button type="button" class="copy" hidden>Copier l'adresse</button>
@@ -324,6 +319,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=5"></script>
+  <script src="js/main.js?v=6"></script>
 </body>
 </html>
